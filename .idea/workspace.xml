@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="208ac86f-236d-4854-9f26-835c8f7d8876" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/src/main.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/total_jpa_front/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/total_jpa_front/vite.config.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3Eeav6a1GcVYWlj2a9bxQQXEF7F" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showScratchesAndConsoles" value="false" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "feature/front-pagenation",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Maeng/spring_work/total_jpa_project",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="208ac86f-236d-4854-9f26-835c8f7d8876" name="Changes" comment="" />
+      <created>1780541717891</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1780541717891</updated>
+    </task>
+    <servers />
+  </component>
+</project>
