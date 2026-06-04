@@ -1,122 +1,127 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import "./App.css";
+import Table from "react-bootstrap/Table";
+import Pagination from "react-bootstrap/Pagination";
+import api from "./api";
+import { useEffect, useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+  // 데이터 가져와서 사용할 state
+  const [users, setUsers] = useState([]);
+
+  // 현재 페이지 번호 스테이트
+  const [page, setPage] = useState(0);
+  // 전체 페이지 수를 저장 스테이트
+  const [totalPages, setTotalPages] = useState(0);
+
+  const [pageCount, setPagecount] = useState(10);
+
+  // 처음 페이지가 로딩되면 DB에서 api 요청하기
+  // localhost:8080/api
+  useEffect(() => {
+    api
+      .get(`/getPage?page=${page}&size=${pageCount}`)
+      .then((res) => {
+        console.log(res.data);
+        setUsers(res.data.content);
+        // 전체 페이지 할당
+        setTotalPages(res.data.totalPages);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, [page]); // page 값이 바뀔 때 마다 실행
+
+  // 한 화면에 10개 페이지씩 보여주기 처리
+  // 0 ~ 9 페이지 => 0그룹 ( 1 .... 10)
+  // 10 ~ 19 페이지 => 1그룹 (11 .... 20)
+  // 마지막 그룹 : 마지막 페이지와 전체 페이지 수 중 작은 값 선택
+  const pageGroup = Math.floor(page / pageCount);
+  const startPage = pageGroup * pageCount;
+  const endPage = Math.min(startPage + pageCount, totalPages);
+  console.log("pageGrouop : " , pageCount)
+  console.log("startPage : " , startPage)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="container py-5">
+      <div className="text-center mb-5">
+        <h1 className="display-4 fw-bold text-primary">User 목록</h1>
+        <p className="text-secondary">
+          Spring Boot + React + JPA Sample Project
+        </p>
+      </div>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Table striped bordered hover>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th> Name</th>
+            <th>email</th>
+            <th>LikeColor</th>
+            <th>생성일</th>
+            <th>수정일</th>
+          </tr>
+        </thead>
+        <tbody>
+          {users.map((user) => {
+            return (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.name}</td>
+                <td>{user.email}</td>
+                <td>{user.likeColor}</td>
+                <td>{new Date(user.createdAt).toLocaleDateString("ko-KR")}</td>
+                <td>{new Date(user.updatedAt).toLocaleDateString("ko-KR")}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Table>
+      {/* 페이지 네이션 시작 */}
+      <div className="d-flex justify-content-center mt-4">
+        <Pagination>
+          <Pagination.First
+            // page = 0 이면 disabled = true
+            disabled={page == 0}
+            onClick={() => {
+              if (page > 0) setPage(0);
+            }}
+          />
+          <Pagination.Prev 
+            disabled = {page == 0}
+            onClick={() => {
+              if(page > 0) setPage(page - 1)
+            }}
+          />
+          {[...Array(endPage - startPage)].map((_, index) => {
+            const pageNumber = startPage + index;
+            return (
+              <Pagination.Item
+                key={pageNumber}
+                active={page == pageNumber}
+                onClick={() => setPage(pageNumber)}
+              >
+                {pageNumber + 1}
+                {/* 페이지 번호를 클릭하면 현재 index => page */}
+              </Pagination.Item>
+            );
+          })}
+          <Pagination.Next
+            disabled = {page == (totalPages-1)}
+            onClick={() => {
+              if(page < totalPages - 1) setPage(page + 1)
+            }}
+          />
+          <Pagination.Last
+          disabled = {page == (totalPages - 1)}
+          onClick={() => {
+            if(page < totalPages - 1) setPage(totalPages-1);
+          }}
+          />
+        </Pagination>
+      </div>
+      {/* 페이지 네이션 종료 */}
+    </div>
+  );
 }
 
-export default App
+export default App;
