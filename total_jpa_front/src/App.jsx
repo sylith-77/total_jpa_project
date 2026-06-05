@@ -1,9 +1,6 @@
 import "./App.css";
 import Table from "react-bootstrap/Table";
-<<<<<<< HEAD
 import Pagination from "react-bootstrap/Pagination";
-=======
->>>>>>> a196a080fb2c27c63b03e55700f623955f29855a
 import api from "./api";
 import { useEffect, useState } from "react";
 
@@ -11,7 +8,6 @@ function App() {
   // 데이터 가져와서 사용할 state
   const [users, setUsers] = useState([]);
 
-<<<<<<< HEAD
   // 현재 페이지 번호 스테이트
   const [page, setPage] = useState(0);
   // 전체 페이지 수를 저장 스테이트
@@ -19,13 +15,10 @@ function App() {
 
   const [pageCount, setPagecount] = useState(10);
 
-=======
->>>>>>> a196a080fb2c27c63b03e55700f623955f29855a
   // 처음 페이지가 로딩되면 DB에서 api 요청하기
   // localhost:8080/api
   useEffect(() => {
     api
-<<<<<<< HEAD
       .get(`/getPage?page=${page}&size=${pageCount}`)
       .then((res) => {
         console.log(res.data);
@@ -57,30 +50,11 @@ function App() {
         </p>
       </div>
 
-=======
-    .get("/getPage?page=1&size=5")
-    .then((res) => {
-      console.log(res)
-    }
-    )
-    .catch((err) => {
-      console.log(err)
-    })
-  }, []) // 1번만 실행
-
-  return (
-    <div>
-      <h1>User 목록</h1>
->>>>>>> a196a080fb2c27c63b03e55700f623955f29855a
       <Table striped bordered hover>
         <thead>
           <tr>
             <th>#</th>
-<<<<<<< HEAD
             <th> Name</th>
-=======
-            <th>Name</th>
->>>>>>> a196a080fb2c27c63b03e55700f623955f29855a
             <th>email</th>
             <th>LikeColor</th>
             <th>생성일</th>
@@ -88,7 +62,6 @@ function App() {
           </tr>
         </thead>
         <tbody>
-<<<<<<< HEAD
           {users.map((user) => {
             return (
               <tr key={user.id}>
@@ -147,18 +120,6 @@ function App() {
         </Pagination>
       </div>
       {/* 페이지 네이션 종료 */}
-=======
-          <tr>
-            <td>1</td>
-            <td>Mark</td>
-            <td>a@b.c</td>
-            <td>색깔</td>
-            <td>yyyy-mm-dd</td>
-            <td>yyyy-mm-dd</td>
-          </tr>
-        </tbody>
-      </Table>
->>>>>>> a196a080fb2c27c63b03e55700f623955f29855a
     </div>
   );
 }
